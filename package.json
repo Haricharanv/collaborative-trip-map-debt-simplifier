@@ -1,0 +1,18 @@
+{
+  "name": "collaborative-trip-map-debt-simplifier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Collaborative Trip Map & Debt Simplifier (MCA261IA FSAD Lab SEE)",
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test",
+    "build": "npm --prefix client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
